@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>0627 成果分享會｜歸納分析與火花牆・一頁大圖</title>
+<style>
+  :root{
+    --ink:#2b2b33;
+    --muted:#6b6b78;
+    --paper:#faf8f4;
+    --c1:#2f6f6a;  /* 面向一 墨綠 */
+    --c1-bg:#e8f2f0;
+    --c2:#b5562a;  /* 面向二 磚橘 */
+    --c2-bg:#faeee6;
+    --c3:#3a5f8a;  /* 面向三 靛藍 */
+    --c3-bg:#e9eff6;
+    --c4:#7a5296;  /* 面向四 紫 */
+    --c4-bg:#f1eaf7;
+    --spark:#8a6d1f; /* 火花牆 金 */
+    --spark-bg:#faf3dd;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+    color:var(--ink);
+    background:#e9e6df;
+    line-height:1.6;
+  }
+  .poster{
+    max-width:1600px;
+    margin:0 auto;
+    background:var(--paper);
+    padding:36px 44px 28px;
+  }
+
+  /* ===== 頁首 ===== */
+  header{border-bottom:4px solid var(--ink);padding-bottom:18px;margin-bottom:20px;}
+  .kicker{font-size:17px;letter-spacing:.35em;color:var(--muted);margin-bottom:6px;}
+  h1{font-size:44px;line-height:1.25;letter-spacing:.04em;}
+  h1 .thin{font-weight:400;color:var(--muted);}
+  .core-q{
+    margin-top:14px;display:flex;gap:14px;align-items:stretch;flex-wrap:wrap;
+  }
+  .core-q .q,.core-q .a{
+    padding:14px 20px;border-radius:10px;font-size:19.5px;flex:1 1 340px;
+  }
+  .core-q .q{background:var(--ink);color:#fff;}
+  .core-q .a{background:#fff;border:2px solid var(--ink);}
+  .core-q b{font-size:21px;}
+
+  /* ===== 區塊共通 ===== */
+  section{margin-bottom:22px;}
+  .sec-head{
+    display:flex;align-items:baseline;gap:12px;margin-bottom:10px;
+    border-left:10px solid;padding-left:12px;
+  }
+  .sec-head .num{font-size:29px;font-weight:800;}
+  .sec-head h2{font-size:27px;letter-spacing:.05em;}
+  .sec-head .sub{font-size:16px;color:var(--muted);}
+  .cards{display:grid;gap:12px;}
+  .card{border-radius:12px;padding:14px 16px;background:#fff;border:1px solid #ddd6c9;}
+  .card h3{font-size:19.5px;margin-bottom:6px;display:flex;align-items:center;gap:7px;}
+  .card ul{list-style:none;font-size:17px;}
+  .card li{padding-left:1em;text-indent:-1em;margin-bottom:7px;color:#3d3d46;}
+  .card li::before{content:"‧ ";font-weight:700;}
+  .card li b{color:var(--ink);}
+  .who{color:var(--muted);font-size:15px;}
+  .tag{
+    display:inline-block;font-size:14px;font-weight:700;color:#fff;
+    border-radius:5px;padding:1px 8px;letter-spacing:.05em;
+  }
+
+  /* 面向一 */
+  .s1 .sec-head{border-color:var(--c1);} .s1 .num{color:var(--c1);}
+  .s1 .cards{grid-template-columns:repeat(auto-fit,minmax(380px,1fr));}
+  .s1 .card{background:var(--c1-bg);border-color:#c3d9d5;}
+  .s1 .tag{background:var(--c1);}
+  .roles{
+    margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;
+  }
+  .role{
+    background:#fff;border:2px solid var(--c1);border-radius:10px;
+    padding:10px 12px;text-align:center;
+  }
+  .role .icon{font-size:30px;}
+  .role h4{font-size:17px;color:var(--c1);margin:2px 0;}
+  .role p{font-size:14.5px;color:var(--muted);}
+  .caution{
+    margin-top:12px;background:#fff;border:1.5px dashed var(--c1);border-radius:10px;
+    padding:12px 18px;font-size:16.5px;display:flex;gap:18px;flex-wrap:wrap;
+  }
+  .caution span{flex:1 1 300px;}
+  .tools{
+    margin-top:12px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;
+  }
+  .tools .label{font-size:16px;font-weight:700;color:var(--c1);margin-right:4px;}
+  .chip{
+    background:#fff;border:1px solid var(--c1);color:var(--c1);
+    border-radius:999px;padding:5px 14px;font-size:15px;
+  }
+
+  /* 面向二 */
+  .s2 .sec-head{border-color:var(--c2);} .s2 .num{color:var(--c2);}
+  .s2 .cards{grid-template-columns:5fr 7fr;}
+  .s2 .card{background:var(--c2-bg);border-color:#e4c9b5;}
+  .s2 .tag{background:var(--c2);}
+  .worry{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 16px;}
+  .worry li b{color:var(--c2);}
+  .principle{
+    margin-top:12px;background:var(--c2);color:#fff;border-radius:12px;
+    padding:14px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+  }
+  .principle .big{font-size:25px;font-weight:800;letter-spacing:.06em;white-space:nowrap;}
+  .principle ul{list-style:none;font-size:16px;display:flex;gap:8px 22px;flex-wrap:wrap;flex:1;}
+  .principle li::before{content:"✓ ";}
+
+  /* 面向三 */
+  .s3 .sec-head{border-color:var(--c3);} .s3 .num{color:var(--c3);}
+  .s3 .cards{grid-template-columns:repeat(auto-fit,minmax(380px,1fr));}
+  .s3 .card{background:var(--c3-bg);border-color:#c2d0e0;}
+  .s3 .tag{background:var(--c3);}
+  .nextplan{
+    margin-top:12px;background:#fff;border:2px solid var(--c3);border-radius:10px;padding:10px 16px;
+  }
+  .nextplan h4{font-size:17px;color:var(--c3);margin-bottom:6px;}
+  .nextplan .plan-chips{display:flex;flex-wrap:wrap;gap:7px;}
+  .plan-chips .chip{border-color:var(--c3);color:var(--c3);font-size:15px;}
+
+  /* 面向四 */
+  .s4 .sec-head{border-color:var(--c4);} .s4 .num{color:var(--c4);}
+  .rq{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;}
+  .rq .card{background:var(--c4-bg);border-color:#d6c6e4;}
+  .rq h3{font-size:17px;color:var(--c4);}
+  .rq p{font-size:15.5px;color:#4a4a55;}
+  .rq .n{
+    display:inline-flex;width:24px;height:24px;border-radius:50%;
+    background:var(--c4);color:#fff;align-items:center;justify-content:center;
+    font-size:14.5px;font-weight:700;margin-bottom:6px;
+  }
+
+  /* 火花牆 */
+  .spark .sec-head{border-color:var(--spark);} .spark .num{color:var(--spark);}
+  .themes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+  .themes .chip{
+    background:var(--spark-bg);border:1.5px solid var(--spark);color:#6b5518;
+    font-size:15.5px;font-weight:600;padding:6px 16px;
+  }
+  .wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;}
+  .note{
+    background:var(--spark-bg);border-radius:4px;padding:13px 15px;
+    box-shadow:2px 3px 8px rgba(0,0,0,.10);
+    border-top:6px solid var(--spark);position:relative;
+  }
+  .note h3{font-size:18.5px;margin-bottom:2px;}
+  .note .pos{font-size:15px;color:#6b5518;margin-bottom:8px;font-weight:600;}
+  .note dl{font-size:15.5px;}
+  .note dt{font-weight:800;margin-top:7px;color:var(--spark);}
+  .note dd{margin-left:0;color:#4a4436;padding-left:1em;text-indent:-1em;}
+  .note dd::before{content:"‧ ";}
+  .asks{
+    margin-top:14px;background:#fff;border:2px solid var(--spark);border-radius:10px;padding:12px 16px;
+  }
+  .asks h4{font-size:17px;color:var(--spark);margin-bottom:6px;}
+  .asks ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;font-size:15.5px;}
+  .asks li b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px;}
+
+  /* 結語 */
+  footer{
+    margin-top:8px;background:var(--ink);color:#f5f2ea;border-radius:12px;
+    padding:16px 22px;display:flex;gap:24px;align-items:center;flex-wrap:wrap;
+  }
+  footer .msg{flex:1 1 480px;font-size:17.5px;}
+  footer .msg b{font-size:19.5px;}
+  footer .meta{font-size:14px;color:#bdb8ac;text-align:right;}
+
+  /* ===== 列印 ===== */
+  @media print{
+    body{background:#fff;}
+    .poster{max-width:none;padding:10mm 12mm;}
+    section,.card,.note{break-inside:avoid;}
+    @page{size:A3 portrait;margin:8mm;}
+  }
+  @media (max-width:1150px){
+    .s2 .cards{grid-template-columns:1fr;}
+  }
+  @media (max-width:900px){
+    .sec-head{flex-wrap:wrap;}
+    .sec-head h2{flex:1 1 auto;}
+    .sec-head .sub{flex-basis:100%;margin-top:2px;}
+  }
+  @media (max-width:640px){
+    .poster{padding:24px 20px 20px;}
+    h1{font-size:32px;}
+    .core-q .q,.core-q .a{font-size:18px;}
+    .principle .big{font-size:22px;white-space:normal;}
+    .principle ul{columns:1;}
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <header>
+    <div class="kicker">師培 AI 計畫・0627 成果分享會（下半場）</div>
+    <h1>四組成果歸納分析 <span class="thin">×</span> 火花牆回饋 <span class="thin">一頁看懂</span></h1>
+    <div class="core-q">
+      <div class="q"><b>共同的問題：</b>當 AI 工具每兩三個月就換一輪，師培課堂該守住什麼？</div>
+      <div class="a"><b>四組共同的答案：</b>工具會一直換，留下來的是「怎麼跟 AI 工作的思維」，篩選器是<b>大腦喜歡怎麼學</b>。</div>
+    </div>
+  </header>
+
+  <!-- 面向一 -->
+  <section class="s1">
+    <div class="sec-head">
+      <span class="num">1</span><h2>課堂裡的 AI 用在哪</h2>
+      <span class="sub">著力點落在三種教師知識：CK（學科內容）、PK（教學）、PCK（學科教學）；師培課同時是內容也是示範（first-order＋second-order teaching）</span>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3><span class="tag">CK 端</span>把難讀內容變可近</h3>
+        <ul>
+          <li><b>NotebookLM 當國別資料庫</b>：一手外語資料丟進去，依提供素材回答不亂講 <span class="who">（佩英師・比較教育）</span></li>
+          <li><b>EMI 降語言焦慮</b>：英文預習影片＋摘要，先用 AI 潤稿再口說 <span class="who">（曉嵐師・普心）</span></li>
+          <li><b>EMI 的代價</b>：選課 40→20→12 人，盼 AI 解除焦慮、回到學科本身 <span class="who">（玉賢師・閱讀障礙）</span></li>
+          <li><b>Gamma 把 EMI 講義轉中文</b>，備課省下大量時間 <span class="who">（中君師・兒童發展）</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="tag">PK・PCK 端</span>支撐教學設計</h3>
+        <ul>
+          <li><b>RAG 資料庫</b>供學生對話、分享怎麼問；學生自製教資考「學習夥伴」自己出題自己考 <span class="who">（揚學師・教社）</span></li>
+          <li><b>角色扮演＋AI 幕僚</b>：分組做功課再回課堂辯論，老師「偷聽學生能講什麼」 <span class="who">（鏗任師・教哲）</span></li>
+          <li><b>互動網頁看出定理為真</b>再證明：邏輯與直覺是數學雙翼 <span class="who">（章華師・數學教材教法）</span></li>
+          <li><b>自建 Philogue 平台</b>：對話空間理論＋GROW 架構，課前中後全歷程 <span class="who">（至慶師・教哲）</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="tag">評量端</span>評量方式跟著改</h3>
+        <ul>
+          <li><b>AI 自我命題</b>達 80% 才通過；podcast／短片取代紙筆 <span class="who">（曉嵐師）</span></li>
+          <li><b>期末申論開放用 AI 查詢</b>＋小組同儕評分 <span class="who">（玉賢師）</span></li>
+          <li><b>保留手寫學習單</b>：「他就沒辦法 copy paste」 <span class="who">（孝齊師）</span></li>
+          <li><b>AI 改申論給分偏寬卻講得出理由</b>：記憶理解被做掉，評量要往應用、分析、評鑑推 <span class="who">（佳恩師）</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="roles">
+      <div class="role"><div class="icon">🧰</div><h4>備課評量輔具</h4><p>教師端｜翻譯講義、出題、改申論</p></div>
+      <div class="role"><div class="icon">📚</div><h4>學科資料庫</h4><p>師生共用｜NotebookLM、RAG</p></div>
+      <div class="role"><div class="icon">🤝</div><h4>學習夥伴陪練</h4><p>學生端｜自製考伴、主動提取</p></div>
+      <div class="role"><div class="icon">⚔️</div><h4>思辨對手反方</h4><p>學生端｜戳確認偏誤、一直反問</p></div>
+      <div class="role"><div class="icon">🗣️</div><h4>課堂協作參與</h4><p>共用｜互動簡報、Padlet、文字雲</p></div>
+    </div>
+
+    <div class="caution">
+      <span>⚠️ <b>哪種課難融？</b>特教、戶外活動難度高；理論課要多做設計，否則學生覺得「老師硬要我們用 AI」。但教哲、教社、政策分析反而做出系統性設計：<b>理論課難融不代表不能融，而是更吃設計的細緻度。</b></span>
+      <span>💬 <b>第三個對話者？</b>AI 不只是輔具或夥伴，過去課堂的「重要他人對話」，現在 AI 也加入了（智穎師）。</span>
+    </div>
+
+    <div class="tools">
+      <span class="label">🔧 四組工具地圖</span>
+      <span class="chip">NotebookLM</span><span class="chip">Gemini</span><span class="chip">ChatGPT</span>
+      <span class="chip">Gamma</span><span class="chip">Edcafe</span><span class="chip">Padlet</span>
+      <span class="chip">Canvas 動態網頁</span><span class="chip">RAG 自製機器人</span>
+      <span class="chip">Philogue 自建平台</span><span class="chip">HTML 互動簡報＋試算表</span>
+      <span class="chip">Mentimeter</span><span class="chip">影音生成（微電影/podcast）</span>
+    </div>
+  </section>
+
+  <!-- 面向二 -->
+  <section class="s2">
+    <div class="sec-head">
+      <span class="num">2</span><h2>學生學到了什麼，又在哪裡出問題</h2>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3><span class="tag">看得到的效果</span></h3>
+        <ul>
+          <li><b>批判思考量表前後測顯著提升</b>，效果量中上，「系統性」達顯著；並以 ONA 分析對話 <span class="who">（至慶師）</span></li>
+          <li><b>TPACK 整體提升</b>，「修課前最弱的進步最多」 <span class="who">（章華師）</span></li>
+          <li><b>教資考申論表現已高過全國平均</b> <span class="who">（鏗任師）</span></li>
+          <li><b>害羞學生也能即時表達</b>：想法在那個 moment 馬上被記錄 <span class="who">（明倫師）</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="tag">濫用與隱憂</span></h3>
+        <ul class="worry">
+          <li><b>認知外包</b>：交給它就不想思考</li>
+          <li><b>能力錯覺</b>：拿概念詞「以為懂，其實沒有」</li>
+          <li><b>幻覺</b>：答案時代不對，當場被抓到</li>
+          <li><b>提問品質</b>：問題不夠 specific，答案就很廣泛</li>
+          <li><b>被 AI 框限</b>：「想法會被 AI 框架住」，要質疑框架</li>
+          <li><b>現場端</b>：國小生文字量負荷大；手寫能力下降（教資考 50 分問答）；AI 給分偏寬是「道德與良心的交戰」</li>
+        </ul>
+      </div>
+    </div>
+    <div class="principle">
+      <span class="big">共通原則：先讓學生自己思考，再開放 AI</span>
+      <ul>
+        <li>認知負荷到高點才帶入 AI，前十分鐘禁用裝置（承宇師）</li>
+        <li>Padlet 標註「哪些是 AI 的建議」</li>
+        <li>手寫學習單防複製貼上（孝齊師）</li>
+        <li>讓 AI 當反方，把學生從確認偏誤拉出來（秀嫚師）</li>
+        <li>回饋改問「跟 AI 互動後哪裡有變、哪裡沒變」</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 面向三 -->
+  <section class="s3">
+    <div class="sec-head">
+      <span class="num">3</span><h2>串連大腦：下一年度怎麼接著做</h2>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3><span class="tag">主線</span>大腦喜歡這樣學</h3>
+        <ul>
+          <li>AI 每 2~3 個月改變形態，大腦演化是「達爾文的速度」——<b>讓 AI 的快，替大腦怎麼學習做服務</b></li>
+          <li>「人腦也內建一個很厲害的大型語言模型，同樣需要被訓練」（佳瀅師）</li>
+          <li>📅 8/5 下午 Barbara Oakley 教授演講，接上腦科學×AI 主線</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="tag">價值</span>把時間還給人</h3>
+        <ul>
+          <li>AI 承接基礎知識與個人化引導，<b>釋放的時間留給面對面對話</b>：身體選立場、蘇格拉底辯論、美術館解謎（至慶師）</li>
+          <li>「不要一直打資料，把實際的對話跟討論看少了」（學生回饋）</li>
+          <li>微電影：AI 降低門檻，<b>腳本與創意仍是學生自己長出來的</b>（佳瀅師）</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="tag">系統</span>社群作為另一種串連</h3>
+        <ul>
+          <li>北中南東社群、觀課與被觀課、交通費、師培中心經費支持</li>
+          <li>「免費的真的最貴」——被照顧，也被要求交出成果（中君師）</li>
+          <li>真正的動能：「我們自己動起來，學生其實也會感動」（佳瀅師）</li>
+        </ul>
+      </div>
+    </div>
+    <div class="nextplan">
+      <h4>▶ 各師下一年度規劃（共同方向：更具體、更翻轉、更深入）</h4>
+      <div class="plan-chips">
+        <span class="chip">佩英師｜「何時用、何時不用」拆成具體步驟</span>
+        <span class="chip">孝齊師｜不同單元有不同機器人協助</span>
+        <span class="chip">章華師｜暑期營隊：帶師資生用 AI 教小學生</span>
+        <span class="chip">曉嵐師｜普心二做更多結合與翻轉</span>
+        <span class="chip">玉賢師｜逐步開放，引導學生獨立問出更好的問題</span>
+        <span class="chip">鏗任師｜整理「可複製的設計模式」</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 面向四 -->
+  <section class="s4">
+    <div class="sec-head">
+      <span class="num">4</span><h2>課程以外：值得研究的題目</h2>
+    </div>
+    <div class="rq">
+      <div class="card"><span class="n">1</span><h3>對話與學習歷程分析</h3><p>ONA 找出哪種提問最觸發思考：反事實提問促拆解論證、並列立場促切換視角、兩難促成熟判斷</p></div>
+      <div class="card"><span class="n">2</span><h3>AI 評分信效度與倫理</h3><p>AI 給分偏寬卻講得出理由；資料意識、數據素養與評量素養如何建立</p></div>
+      <div class="card"><span class="n">3</span><h3>課堂到現場的轉換</h3><p>AI 在數學教學研究仍欠缺；師資生能力如何真正轉到教學現場</p></div>
+      <div class="card"><span class="n">4</span><h3>時間限制下的 PCK／CK</h3><p>16 週扣掉連假，「會不會主菜沒學到，只學到技能？」</p></div>
+      <div class="card"><span class="n">5</span><h3>能力流失的長期影響</h3><p>手寫與論辯能力下降；學生知道「老師看得到後台」會不會為表現而表演</p></div>
+    </div>
+  </section>
+
+  <!-- 火花牆 -->
+  <section class="spark">
+    <div class="sec-head">
+      <span class="num">✦</span><h2>火花牆回饋彙整</h2>
+      <span class="sub">三欄收集：火花（受啟發的觀點）／帶走的（可帶回現場的做法）／想問的（待釐清提問）</span>
+    </div>
+
+    <div class="themes">
+      <span class="chip">🪜 AI 是鷹架，不是替代產出</span>
+      <span class="chip">🧠 先思考、後用 AI（避免為 AI 而 AI）</span>
+      <span class="chip">🔬 腦科學與認知負荷作為設計依據</span>
+      <span class="chip">🔍 批判思考與媒體識讀</span>
+      <span class="chip">🖱️ 互動式數位工具提升參與</span>
+      <span class="chip">📏 AI 與評量：共同的待解課題</span>
+      <span class="chip">🔄 課前中後全歷程融入</span>
+    </div>
+
+    <div class="wall">
+      <div class="note">
+        <h3>第一組</h3>
+        <div class="pos">AI × 腦科學：減負荷學習</div>
+        <dl>
+          <dt>✨ 火花</dt>
+          <dd>蘇格拉底提問與主動提取</dd>
+          <dd>減負荷—促提取—建基模—燃動機—勤思辨</dd>
+          <dd>RAG 聚焦學習、與 AI 辯論練思辨</dd>
+          <dt>🎒 帶走的</dt>
+          <dd>把 AI 當反方激盪思辨</dd>
+          <dd>微電影切入理解教育理論</dd>
+          <dd>啟動前額葉的後設認知</dd>
+          <dt>❓ 想問的</dt>
+          <dd>過去的腦研究套用數位原生代適切嗎？</dd>
+          <dd>AI 協助創意發想會不會同質性偏高？</dd>
+        </dl>
+      </div>
+      <div class="note">
+        <h3>第二組</h3>
+        <div class="pos">AI 介入時機與多模態協作</div>
+        <dl>
+          <dt>✨ 火花</dt>
+          <dd>HTML 內嵌作答提升互動</dd>
+          <dd>管理 AI 何時用、何時不用</dd>
+          <dd>以改寫扭曲談媒體識讀</dd>
+          <dt>🎒 帶走的</dt>
+          <dd>先討論再引入 AI 改寫與省思</dd>
+          <dd>prompting 技巧期初就教（PARTS）</dd>
+          <dd>不同 AI 回應相互比對檢視</dd>
+          <dt>❓ 想問的</dt>
+          <dd>後台監控與學生隱私如何取捨？</dd>
+          <dd>實作作品的評量如何善用 AI？</dd>
+        </dl>
+      </div>
+      <div class="note">
+        <h3>第三組</h3>
+        <div class="pos">AI 教學設計的批判與評量</div>
+        <dl>
+          <dt>✨ 火花</dt>
+          <dd>「防禦教學」：先不用 AI，批判反思設計</dd>
+          <dd>AI 生成有錯教案供學生除錯</dd>
+          <dd>數學三視圖可視化、拖曳作為證明</dd>
+          <dt>🎒 帶走的</dt>
+          <dd>AI-TPACK 評估 AI 教學設計</dd>
+          <dd>QRV 模式作為媒體識讀技巧</dd>
+          <dd>評量設計偏向分析與創造</dd>
+          <dt>❓ 想問的</dt>
+          <dd>如何結合 AI 做有效評量？</dd>
+          <dd>AI-TPACK 是否納入倫理面向（Celik, 2023）？</dd>
+        </dl>
+      </div>
+      <div class="note">
+        <h3>第四組</h3>
+        <div class="pos">以對話平台建構思辨空間</div>
+        <dl>
+          <dt>✨ 火花</dt>
+          <dd>Philogue＋GROW：課前中後全歷程</dd>
+          <dd>「AI 很煩人，才能刺激思考」</dd>
+          <dd>反事實提問、多方視角、兩難選擇</dd>
+          <dt>🎒 帶走的</dt>
+          <dd>不要為融 AI 而融，要貼合課程</dd>
+          <dd>定序網絡分析看提問如何引發思考</dd>
+          <dd>發展里程碑的預先訂定</dd>
+          <dt>❓ 想問的</dt>
+          <dd>評量如何用 Philogue 來做？</dd>
+          <dd>如何平衡 AI 融入與手寫能力？</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="asks">
+      <h4>❓ 全場「想問的」五大類（供後續回應與規劃）</h4>
+      <ul>
+        <li><b>AI 與評量</b>評分向度與細則、Philogue 評量、AI-TPACK 倫理面向</li>
+        <li><b>技術與工具</b>HTML 是否付費、試題隨機排序、平台是否需伺服器</li>
+        <li><b>教學實施</b>避免發散過度、確認學生預習、平衡手寫能力</li>
+        <li><b>倫理與隱私</b>後台監控 vs. 學生隱私、敏感議題的模型迴避</li>
+        <li><b>學理基礎</b>大腦與 AI 如何結合、腦科學套用數位原生代是否適切</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div class="msg">
+      <b>結語｜這一年示範的是一種判斷：</b>讓 AI 處理掉資料、語言與評量的繁瑣，把釋放出來的時間還給對話、思辨與現場。重點不是為了花俏才用 AI，而是想清楚課前、課中、課後具體怎麼融入，再決定用不用。
+    </div>
+    <div class="meta">資料來源：04 0627成果分享會_歸納分析與火花牆<br>2026.06.27 師培 AI 計畫成果分享會</div>
+  </footer>
+
+</div>
+</body>
+</html>
